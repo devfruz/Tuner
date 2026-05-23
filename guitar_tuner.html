@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Guitar tuner </title>
+  <link rel="stylesheet" href="guitar_tuner.css">
+</head>
+<body> 
+  <div class="main_container">
+    <h1> Guitar tuner </h1>
+    <select name="tuning_selector" id="tuning_selector_id">
+      <option value="standard"> standard </option>
+      <option value="drop_D"> drop D </option>
+      <option value="EbAbDbGbBbEb"> Eb Ab Db... </option>
+    </select>
+    <div class="tuner_container">
+      <button id="b_1" class="tuner"> E </button>
+      <button id="b_1_Eb" class="tuner" style="display:none;"> Eb </button>
+      <button id="b_1_d2" class="tuner" style="display:none;"> D2 </button>
+      <button id="b_2" class="tuner"> A </button>
+      <button id="b_2_Ab" class="tuner" style="display:none;"> Ab </button>
+      <button id="b_3" class="tuner"> D </button>
+      <button id="b_3_Db" class="tuner" style="display:none;"> Db </button>
+      <button id="b_4" class="tuner"> G </button>
+      <button id="b_4_Gb" class="tuner" style="display:none;"> Gb </button>
+      <button id="b_5" class="tuner"> B </button>
+      <button id="b_5_Bb" class="tuner" style="display:none;"> Bb </button>
+      <button id="b_6" class="tuner"> E </button>
+      <button id="b_6_Eb" class="tuner" style="display:none;"> E4b </button>
+
+    </div>
+    <audio id="audio1_id" src="./guitar_notes/E2.mp3"> </audio>
+    <audio id="audio2_id" src="./guitar_notes/A2.mp3"> </audio>
+    <audio id="audio3_id" src="./guitar_notes/D3.mp3"> </audio>
+    <audio id="audio4_id" src="./guitar_notes/G3.mp3"> </audio>
+    <audio id="audio5_id" src="./guitar_notes/B3.mp3"> </audio>
+    <audio id="audio6_id" src="./guitar_notes/E4.mp3"> </audio>
+
+    <audio id="audio7_id" src="./guitar_notes/D2.mp3"> </audio>
+
+    <audio id="audio8_id" src="./guitar_notes/Eb2.mp3"> </audio>
+    <audio id="audio9_id" src="./guitar_notes/Ab2.mp3"> </audio>
+    <audio id="audio10_id" src="./guitar_notes/Db3.mp3"> </audio>
+    <audio id="audio11_id" src="./guitar_notes/Gb3.mp3"> </audio>
+    <audio id="audio12_id" src="./guitar_notes/Bb3.mp3"> </audio>
+    <audio id="audio13_id" src="./guitar_notes/Eb4.mp3"> </audio>
+
+  </div>
+  <script>
+    const sel_selector = document.getElementById("tuning_selector_id");
+
+    sel_selector.addEventListener("change", ()=>{
+      if (sel_selector.value == "drop_D"){
+         sel_btn1_d2.style.display = "block";
+         sel_btn2.style.display = "block";
+         sel_btn3.style.display = "block";
+         sel_btn4.style.display = "block";
+         sel_btn5.style.display = "block";
+         sel_btn6.style.display = "block";
+
+         sel_btn1.style.display = "none";
+         sel_btn1_Eb.style.display = "none";
+         sel_btn2_Ab.style.display = "none";
+         sel_btn3_Db.style.display = "none";
+         sel_btn4_Gb.style.display = "none";
+         sel_btn5_Bb.style.display = "none";
+         sel_btn6_Eb.style.display = "none";
+
+      }
+      if (sel_selector.value == "standard"){
+         sel_btn1_d2.style.display = "none";
+
+         sel_btn1.style.display = "block";
+         sel_btn2.style.display = "block";
+         sel_btn3.style.display = "block";
+         sel_btn4.style.display = "block";
+         sel_btn5.style.display = "block";
+         sel_btn6.style.display = "block";
+
+
+         sel_btn1_Eb.style.display = "none";
+         sel_btn2_Ab.style.display = "none";
+         sel_btn3_Db.style.display = "none";
+         sel_btn4_Gb.style.display = "none";
+         sel_btn5_Bb.style.display = "none";
+         sel_btn6_Eb.style.display = "none";
+      }
+      if (sel_selector.value == "EbAbDbGbBbEb"){
+         sel_btn1_Eb.style.display = "block";
+         sel_btn2_Ab.style.display = "block";
+         sel_btn3_Db.style.display = "block";
+         sel_btn4_Gb.style.display = "block";
+         sel_btn5_Bb.style.display = "block";
+         sel_btn6_Eb.style.display = "block";
+
+         sel_btn1.style.display = "none";
+         sel_btn2.style.display = "none";
+         sel_btn3.style.display = "none";
+         sel_btn4.style.display = "none";
+         sel_btn5.style.display = "none";
+         sel_btn6.style.display = "none";
+         sel_btn1_d2.style.display = "none";
+      }
+
+
+    } );
+
+    const sel_btn1 = document.getElementById("b_1");
+    const sel_btn2 = document.getElementById("b_2");
+    const sel_btn3 = document.getElementById("b_3");
+    const sel_btn4 = document.getElementById("b_4");
+    const sel_btn5 = document.getElementById("b_5");
+    const sel_btn6 = document.getElementById("b_6");
+
+    const sel_btn1_d2 = document.getElementById("b_1_d2");
+
+    const sel_btn1_Eb = document.getElementById("b_1_Eb");
+    const sel_btn2_Ab = document.getElementById("b_2_Ab");
+    const sel_btn3_Db = document.getElementById("b_3_Db");
+    const sel_btn4_Gb = document.getElementById("b_4_Gb");
+    const sel_btn5_Bb = document.getElementById("b_5_Bb");
+    const sel_btn6_Eb = document.getElementById("b_6_Eb");
+
+
+    const sel_aud1 = document.getElementById("audio1_id");
+    const sel_aud2 = document.getElementById("audio2_id");
+    const sel_aud3 = document.getElementById("audio3_id");
+    const sel_aud4 = document.getElementById("audio4_id");
+    const sel_aud5 = document.getElementById("audio5_id");
+    const sel_aud6 = document.getElementById("audio6_id");
+
+    const sel_aud7 = document.getElementById("audio7_id");
+
+    const sel_aud8 = document.getElementById("audio8_id");
+    const sel_aud9 = document.getElementById("audio9_id");
+    const sel_aud10 = document.getElementById("audio10_id");
+    const sel_aud11 = document.getElementById("audio11_id");
+    const sel_aud12 = document.getElementById("audio12_id");
+    const sel_aud13 = document.getElementById("audio13_id");
+
+
+    function play_note(selected_audio){
+      selected_audio.currentTime = 0;
+      selected_audio.play();
+    }
+
+    sel_btn1.addEventListener("click", ()=>{play_note(sel_aud1)} );
+    sel_btn2.addEventListener("click", ()=>{play_note(sel_aud2)} );
+    sel_btn3.addEventListener("click", ()=>{play_note(sel_aud3)} );
+    sel_btn4.addEventListener("click", ()=>{play_note(sel_aud4)} );
+    sel_btn5.addEventListener("click", ()=>{play_note(sel_aud5)} );
+    sel_btn6.addEventListener("click", ()=>{play_note(sel_aud6)} );
+
+    sel_btn1_d2.addEventListener("click", ()=>{play_note(sel_aud7)} );
+
+    sel_btn1_Eb.addEventListener("click", ()=>{play_note(sel_aud8)} );
+    sel_btn2_Ab.addEventListener("click", ()=>{play_note(sel_aud9)} );
+    sel_btn3_Db.addEventListener("click", ()=>{play_note(sel_aud10)} );
+    sel_btn4_Gb.addEventListener("click", ()=>{play_note(sel_aud11)} );
+    sel_btn5_Bb.addEventListener("click", ()=>{play_note(sel_aud12)} );
+    sel_btn6_Eb.addEventListener("click", ()=>{play_note(sel_aud13)} );
+
+
+  </script>
+</body>
+</html>

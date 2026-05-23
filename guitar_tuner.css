@@ -1,0 +1,40 @@
+body{
+  background-color:#2e2e2e;
+}
+
+.main_container{
+  width:100%;
+  height:90vh;
+  /*border:solid #ffffff;*/
+  display:flex;
+  flex-direction:column;
+  justify-content:space-evenly;
+  align-items:center;
+}
+
+#tuning_selector_id{
+  width:16vw;
+  height:10vh;
+  font-size:1.5rem;
+  padding-left:2%;
+}
+
+.tuner_container{
+  display:flex;
+  flex-direction:row;
+  justify-content:space-evenly;
+  text-align:center;
+}
+
+.tuner{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  margin-left:1vw;
+  margin-right:1vw;
+}
+
+
+.tuner:hover{
+  background-color:#808080;
+}
